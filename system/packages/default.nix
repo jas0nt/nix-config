@@ -29,7 +29,7 @@
     fd # find
     httpie # curl
     procs # ps
-    silver-searcher
+    silver-searcher-ng
     ripgrep # grep
     fx # json
     hyperfine # time

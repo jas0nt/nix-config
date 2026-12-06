@@ -7,14 +7,23 @@
   };
 
   stylix.targets.fcitx5 = {
-    enable = false;
-    fonts.enable = true;
+    enable = true;
+    fonts = {
+      enable = true;
+      override = {
+        sizes = {
+          applications = 20;
+          desktop = 20;
+          popups = 20;
+        };
+      };
+    };
     colors.enable = true;
   };
 
-  imports = [
-    ./fcitx5/theme/dracula.nix
-  ];
+  # imports = [
+  #   ./fcitx5/theme/dracula.nix
+  # ];
 
   i18n.inputMethod = {
     enable = true;
@@ -77,7 +86,7 @@
       let
         grammar-model = pkgs.fetchurl {
           url = "https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram";
-          sha256 = "sha256-a81qxhNpt0AYI/fc5ZomWYFA6sW5Q884Zun0EgS2rfs=";
+          sha256 = "sha256-CfOZJLkaW1tR3RTaewxa+MyRKWQCDwYgCIX9Iu4SXNU=";
         };
       in
       {
@@ -85,7 +94,7 @@
           owner = "jas0nt";
           repo = "rime-ice";
           rev = "e0b1588f8ca405fb81dfd92235ecd5bdccfa18ce";
-          sha256 = "sha256-G2NcwXf7iR5YXhv/el90uE3EObzFsGyvVxHuzDMgHuE=";
+          sha256 = "sha256-QZb1iZg7mjKytFj59zeRcGvov8iR6yU0MZirqPiUpMM=";
           postFetch = ''
             rm $out/default.yaml
             cp ${fcitx5/rime/default.yaml} $out/default.yaml

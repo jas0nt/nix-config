@@ -38,7 +38,7 @@
                 Bottom = 10;
               };
               "InputPanel/Background" = {
-                Image = "panel.svg";
+                Color = color-background;
               };
               "InputPanel/Background/Margin" = {
                 Left = 2;
@@ -88,10 +88,10 @@
                 Color = color-comment;
               };
               "Menu/CheckBox" = {
-                Image = "radio.svg";
+                Image = "radio.png";
               };
               "Menu/SubMenu" = {
-                Image = "arrow.svg";
+                Image = "arrow.png";
               };
               "Menu/TextMargin" = {
                 Left = 5;
