@@ -32,6 +32,9 @@
       '';
 
       rgc.body = "rg --json $argv | delta";
+      fds.body = ''
+        fd -i -tf $argv -x du -h --apparent-size | grep -iE --color=always "$argv[1]|"
+      '';
 
     }
     // lib.optionalAttrs const.is-linux {
