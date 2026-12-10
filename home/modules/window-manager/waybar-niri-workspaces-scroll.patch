@@ -1,0 +1,30 @@
+Since waybar 0.16.0 the niri workspaces module overrides AModule::handleScroll
+to cycle workspaces for `enable-bar-scroll`.  AModule's constructor connects
+the module's event box to the virtual handleScroll, so the override also wins
+for scrolls over the workspace widget itself.  As a result, `on-scroll-up` and
+`on-scroll-down` commands configured for niri/workspaces are never executed and
+the wheel always switches workspaces (e.g. focus-column-left/right stops
+working).
+
+Let the generic AModule implementation run whenever the user configured any
+on-scroll-* command, restoring the pre-0.16 behaviour.
+
+--- a/src/modules/niri/workspaces.cpp
++++ b/src/modules/niri/workspaces.cpp
+@@ -330,6 +330,16 @@
+ }
+ 
+ bool Workspaces::handleScroll(GdkEventScroll* e) {
++  // If the user configured on-scroll-* commands, let the generic AModule
++  // implementation run them. This module overrides the virtual handleScroll
++  // for enable-bar-scroll, and AModule connects the event box to that same
++  // virtual method, which would otherwise hijack the user's commands and
++  // always switch workspaces.
++  if (config_["on-scroll-up"].isString() || config_["on-scroll-down"].isString() ||
++      config_["on-scroll-left"].isString() || config_["on-scroll-right"].isString()) {
++    return AModule::handleScroll(e);
++  }
++
+   if (gdk_event_get_pointer_emulated((GdkEvent*)e) != 0) {
+     /**
+      * Ignore emulated scroll events on window

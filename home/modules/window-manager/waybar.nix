@@ -1,4 +1,5 @@
 {
+  pkgs,
   tools,
   ...
 }:
@@ -14,6 +15,13 @@
 
   programs.waybar = {
     enable = true;
+    # waybar 0.16's niri/workspaces module handles scroll itself (to cycle
+    # workspaces for enable-bar-scroll), which shadows the generic handler and
+    # makes on-scroll-up/down below ineffective. The patch lets configured
+    # on-scroll-* commands win again; drop it once this is fixed upstream.
+    package = pkgs.waybar.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./waybar-niri-workspaces-scroll.patch ];
+    });
     systemd = {
       enable = true;
       targets = [ "graphical-session.target" ];
