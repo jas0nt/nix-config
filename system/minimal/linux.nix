@@ -24,7 +24,6 @@
   services = {
     openssh.enable = true; # Enable the OpenSSH daemon.
     devmon.enable = true;
-    gvfs.enable = true;
     udisks2.enable = true;
     printing.enable = true; # Enable CUPS to print documents.
     # services.xserver.libinput.enable = true;  Enable touchpad support.
