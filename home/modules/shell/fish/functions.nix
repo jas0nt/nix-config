@@ -33,6 +33,11 @@
 
       rgc.body = "rg --json $argv | delta";
       fds.body = ''
+        if test -z "$argv[1]"
+            echo "fds: missing search pattern" >&2
+            echo "Usage: fds <pattern> [fd options...]" >&2
+            return 1
+        end
         fd -i -tf $argv -x du -h --apparent-size | grep -iE --color=always "$argv[1]|"
       '';
 
