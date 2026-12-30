@@ -29,7 +29,7 @@
   ++ lib.optionals const.is-darwin [ ];
 
   home = {
-    stateVersion = "26.11";
+    stateVersion = const.stateVersion;
 
     inherit (const) username;
 

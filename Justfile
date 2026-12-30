@@ -19,7 +19,7 @@ proxy_env := if proxy == "" { "" } else { "env" + proxy_args }
 sudo_env := 'env "NIX_CONFIG=$(cat "' + nix_conf + '" 2>/dev/null)"' + proxy_args
 
 rebuild := if os() == "macos" {
-  "nix run nix-darwin/master#darwin-rebuild -- switch"
+  "nix run path:.#darwin-rebuild -- switch"
 } else {
   "nixos-rebuild switch"
 }
@@ -30,7 +30,7 @@ default:
   @just --choose
 
 build *args:
-  sudo {{sudo_env}} {{rebuild}} --flake path:. {{args}}
+  sudo -H {{sudo_env}} {{rebuild}} --flake path:. {{args}}
 
 debug: (build "--show-trace --verbose")
 

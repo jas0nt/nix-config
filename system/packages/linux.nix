@@ -11,6 +11,7 @@
     bluez
     libnotify
     qview
+    silver-searcher-ng
   ];
 
   xdg.portal = {

@@ -5,6 +5,8 @@ in
   system = "x86_64-darwin";
   is-linux = false;
   is-darwin = true;
+  uid = 501;
+  stateVersion = "26.05";
   inherit username;
   home = "/Users/${username}";
   terminal = "kitty";

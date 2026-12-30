@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  environment.systemPackages = with pkgs; [
+    silver-searcher
+  ];
+
   fonts = {
     packages = with pkgs; [
       maple-mono.NF
