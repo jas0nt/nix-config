@@ -11,7 +11,7 @@
   users.users.${const.username} = {
     shell = pkgs.fish;
     description = const.username;
-    uid = 1000;
+    uid = const.uid;
   }
   // lib.optionalAttrs const.is-linux {
     isNormalUser = true;

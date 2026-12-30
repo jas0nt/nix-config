@@ -17,12 +17,6 @@
     enable = true;
   };
 
-  xdg.configFile = {
-    "code-flags.conf" = {
-      source = ./config/code-flags.conf;
-    };
-  };
-
   home.packages = with pkgs; [
     xwayland-satellite
     calcure
