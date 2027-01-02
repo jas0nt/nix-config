@@ -1,35 +1,15 @@
 { pkgs, ... }:
 
-let
-  grubTheme =
-    pkgs.runCommand "sekiro-grub-theme"
-      {
-        nativeBuildInputs = [ pkgs.grub2 ];
-      }
-      ''
-        cp -r ${./sekiro_grub_theme} $out
-        chmod -R u+w $out
-        grub-mkfont -s 16 -n "Maple Mono NF" \
-          -o $out/maple_mono_nf_16.pf2 \
-          ${pkgs.maple-mono.NF}/share/fonts/truetype/MapleMono-NF-Regular.ttf
-        grub-mkfont -s 20 -n "Maple Mono NF" \
-          -o $out/maple_mono_nf_20.pf2 \
-          ${pkgs.maple-mono.NF}/share/fonts/truetype/MapleMono-NF-Regular.ttf
-      '';
-in
 {
   # Bootloader.
-  # boot.loader.systemd-boot.enable = true;
   boot.loader = {
     efi = {
       canTouchEfiVariables = true;
     };
-    grub = {
+    systemd-boot = {
       enable = true;
-      efiSupport = true;
-      device = "nodev";
-      theme = grubTheme;
-      splashImage = ./sekiro_grub_theme/sekiro.png;
+      configurationLimit = 9;
+      consoleMode = "auto";
     };
   };
 
